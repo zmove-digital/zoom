@@ -57,7 +57,7 @@ void main() {
 
     expect(
       finance.filtered().map((t) => t.id).toList(),
-      <String>['novo', 'meio', 'recente-mesma-data', 'antigo'],
+      <String>['antigo', 'recente-mesma-data', 'meio', 'novo'],
     );
   });
 

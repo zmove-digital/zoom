@@ -120,10 +120,10 @@ class FinanceController extends ChangeNotifier {
     }
     final List<Transaction> list = result.toList()..sort(
       (Transaction a, Transaction b) {
-        final int byDate = b.date.compareTo(a.date);
+        final int byDate = a.date.compareTo(b.date);
         if (byDate != 0) return byDate;
-        // Mesma data: mais recente primeiro, de forma estável.
-        return b.createdAt.compareTo(a.createdAt);
+        // Mesma data: mais antigo primeiro, de forma estável.
+        return a.createdAt.compareTo(b.createdAt);
       },
     );
     return list;
