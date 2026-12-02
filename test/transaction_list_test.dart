@@ -59,6 +59,10 @@ void main() {
       finance.filtered().map((t) => t.id).toList(),
       <String>['antigo', 'recente-mesma-data', 'meio', 'novo'],
     );
+    expect(
+      finance.filtered(ascending: false).map((t) => t.id).toList(),
+      <String>['novo', 'meio', 'recente-mesma-data', 'antigo'],
+    );
   });
 
   test('busca encontra lançamentos pela descrição ou pelo nome da categoria', () {

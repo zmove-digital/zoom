@@ -85,6 +85,7 @@ class FinanceController extends ChangeNotifier {
     DateTime? from,
     DateTime? to,
     String? search,
+    bool ascending = true,
   }) {
     Iterable<Transaction> result = transactions;
     if (type != null) {
@@ -121,9 +122,11 @@ class FinanceController extends ChangeNotifier {
     final List<Transaction> list = result.toList()..sort(
       (Transaction a, Transaction b) {
         final int byDate = a.date.compareTo(b.date);
-        if (byDate != 0) return byDate;
-        // Mesma data: mais antigo primeiro, de forma estável.
-        return a.createdAt.compareTo(b.createdAt);
+        final int effectiveDate = ascending ? byDate : -byDate;
+        if (effectiveDate != 0) return effectiveDate;
+        // Mesma data: ordem estável por criação, seguindo a mesma direção.
+        final int byCreated = a.createdAt.compareTo(b.createdAt);
+        return ascending ? byCreated : -byCreated;
       },
     );
     return list;

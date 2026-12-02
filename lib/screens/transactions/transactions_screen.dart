@@ -32,6 +32,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   TransactionType? _typeFilter;
   String? _categoryFilter;
   late DateTime _month;
+  bool _ascending = true;
 
   @override
   void initState() {
@@ -68,6 +69,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       from: from,
       to: to,
       search: _search.text,
+      ascending: _ascending,
     );
 
     final double income = finance.sumFor(list, TransactionType.income);
@@ -156,6 +158,19 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                         ),
                         const SizedBox(width: 16),
                         _categoryDropdown(finance, theme),
+                        const SizedBox(width: 8),
+                        FilterChip(
+                          avatar: Icon(
+                            _ascending
+                                ? Icons.arrow_upward
+                                : Icons.arrow_downward,
+                            size: 18,
+                          ),
+                          label: Text(_ascending ? 'Crescente' : 'Decrescente'),
+                          selected: true,
+                          onSelected: (_) =>
+                              setState(() => _ascending = !_ascending),
+                        ),
                       ],
                     ),
                   ),
