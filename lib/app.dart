@@ -3,8 +3,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
+import 'services/entitlement_service.dart';
 import 'state/settings_controller.dart';
 import 'screens/onboarding/onboarding_screen.dart';
+import 'screens/paywall/paywall_screen.dart';
 import 'screens/shell/app_shell.dart';
 import 'screens/lock/lock_screen.dart';
 import 'screens/splash/splash_screen.dart';
@@ -36,8 +38,12 @@ class _Root extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SettingsController settings = context.watch<SettingsController>();
+    final EntitlementService entitlement = context.watch<EntitlementService>();
     if (!settings.settings.onboardingDone) {
       return const OnboardingScreen();
+    }
+    if (entitlement.showPaywall) {
+      return const PaywallScreen();
     }
     if (settings.settings.pinEnabled && settings.settings.pin.isNotEmpty) {
       return const LockScreen();

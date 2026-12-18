@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants.dart';
+import '../../services/entitlement_service.dart';
 import '../../services/notification_service.dart';
 import '../../state/settings_controller.dart';
 
@@ -42,6 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final SettingsController settings = context.read<SettingsController>();
     final NotificationService notifications =
         context.read<NotificationService>();
+    final EntitlementService entitlement = context.read<EntitlementService>();
     await notifications.requestPermissions();
     if (!mounted) return;
     settings.completeOnboarding(
@@ -49,6 +51,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       currencyCode: _currency,
       backupEmail: _email.text,
     );
+    // O contador dos 7 dias começa no primeiro uso, sem depender de internet.
+    entitlement.startTrial();
   }
 
   @override

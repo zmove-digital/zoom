@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'data/storage/local_database.dart';
 import 'services/backup_service.dart';
+import 'services/entitlement_service.dart';
 import 'services/media_service.dart';
 import 'services/notification_service.dart';
 import 'services/overdue_reminder_service.dart';
@@ -21,6 +22,11 @@ Future<void> main() async {
   final LocalDatabase db = await LocalDatabase.open();
 
   final SettingsController settingsController = SettingsController(db);
+  final EntitlementService entitlementService = EntitlementService(
+    db,
+    settingsController,
+  );
+  await entitlementService.initialize();
   final FinanceController financeController = FinanceController(db);
   final AgendaController agendaController = AgendaController(db);
   final ReminderController reminderController = ReminderController(db);
@@ -45,6 +51,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider<SettingsController>.value(value: settingsController),
+        ChangeNotifierProvider<EntitlementService>.value(value: entitlementService),
         ChangeNotifierProvider<FinanceController>.value(value: financeController),
         ChangeNotifierProvider<AgendaController>.value(value: agendaController),
         ChangeNotifierProvider<ReminderController>.value(value: reminderController),

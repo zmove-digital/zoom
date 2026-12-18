@@ -22,6 +22,7 @@ class DbKeys {
   static const String goals = 'goals';
   static const String settings = 'settings';
   static const String meta = 'meta';
+  static const String license = 'license';
 }
 
 class NotificationIds {
